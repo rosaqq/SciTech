@@ -5,10 +5,13 @@ SciTech Ambulance Routing - UI with Configurable Functions
 EASY INTEGRATION: Just replace the placeholder functions below with your actual implementations!
 """
 
-import tkinter as tk
-from tkinter import ttk
+# Use ttkboot for compat with Tk 9
+import ttkbootstrap as ttk
+from ttkbootstrap.constants import *
+import tkinter as tk # kept this one for other usages (cba change tk. consts to new ttkboot constants)
+# from tkinter import ttk
 from tkinter import filedialog, messagebox
-import ttkthemes
+# import ttkthemes
 from .Data_Import import problem_data_dict_by_each_file, problem_data_dict_by_folder  # type: ignore
 from .alg import ambulance_routing_optimized  # type: ignore
 from .PDF_Export import export_to_pdf as pdf_export  # type: ignore
@@ -79,13 +82,13 @@ def browse_file(
 # ============================================================================
 
 
-class SciTechApp(ttkthemes.ThemedTk):
+class SciTechApp(ttk.Window):
     def __init__(self):
-        super().__init__()
-        self.set_theme("plastik")
+        super().__init__(themename="superhero")
+        # self.set_theme("plastik")
         self.title("SciTech Ambulance Routing")
-        self.style = ttk.Style(self)
-        self.style.theme_use("plastik")
+        # self.style = ttk.Style(self)
+        # self.style.theme_use("plastik")
         # Set window size based on screen dimensions (90% of screen size)
         screen_width = self.winfo_screenwidth()
         screen_height = self.winfo_screenheight()
